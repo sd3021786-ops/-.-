@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>m7.c</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+
+body{
+    background:black;
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+/* خلفية متحركة */
+.bg{
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+      radial-gradient(circle at 20% 20%, #111, transparent 40%),
+      radial-gradient(circle at 80% 80%, #222, transparent 40%);
+    animation: movebg 12s infinite alternate;
+    z-index:-1;
+}
+
+@keyframes movebg{
+    0%{transform:translate(0,0)}
+    100%{transform:translate(-10%, -10%)}
+}
+
+.container{text-align:center}
+
+.enter{
+    opacity:.6;
+    margin-bottom:25px;
+}
+
+/* Glitch */
+.glitch{
+    font-size:70px;
+    font-weight:bold;
+    position:relative;
+    animation: glitch 2s infinite;
+}
+
+.glitch::before,
+.glitch::after{
+    content:"𝐦𝟕.𝐜";
+    position:absolute;
+    left:0;
+    width:100%;
+    overflow:hidden;
+}
+
+.glitch::before{
+    color:#f00;
+    clip-path:inset(0 0 50% 0);
+    animation: glitchTop 1.5s infinite;
+}
+
+.glitch::after{
+    color:#0ff;
+    clip-path:inset(50% 0 0 0);
+    animation: glitchBottom 1.2s infinite;
+}
+
+@keyframes glitch{
+    0%{transform:none}
+    20%{transform:skew(-2deg)}
+    40%{transform:skew(2deg)}
+    100%{transform:none}
+}
+
+@keyframes glitchTop{
+    0%{transform:translate(0)}
+    50%{transform:translate(-3px,-3px)}
+    100%{transform:translate(0)}
+}
+
+@keyframes glitchBottom{
+    0%{transform:translate(0)}
+    50%{transform:translate(3px,3px)}
+    100%{transform:translate(0)}
+}
+
+.links{
+    margin-top:40px;
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    opacity:0;
+    transition:.6s;
+}
+
+.links a{
+    color:white;
+    font-size:26px;
+    transition:.3s;
+}
+
+.links a:hover{transform:scale(1.2)}
+
+audio{display:none}
+
+@media(max-width:600px){
+    .glitch{font-size:48px}
+}
+</style>
+</head>
+
+<body onclick="enterSite()">
+
+<div class="bg"></div>
+
+<div class="container">
+    <div class="enter">click to enter...</div>
+    <div class="glitch">𝐦𝟕.𝐜</div>
+
+    <div class="links" id="links">
+        <a href="https://discord.gg/FUjq4jeS" target="_blank">
+            <i class="fab fa-discord"></i>
+        </a>
+        <a href="#" target="_blank">
+            <i class="fab fa-tiktok"></i>
+        </a>
+    </div>
+</div>
+
+<audio id="sound" src="sound.mp3"></audio>
+
+<script>
+function enterSite(){
+    document.getElementById("sound").play();
+    document.getElementById("links").style.opacity="1";
+}
+</script>
+
+</body>
+</html>
